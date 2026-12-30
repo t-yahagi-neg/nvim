@@ -70,21 +70,28 @@ map("", "<C-k>", "<C-o>O", {
   desc = "上に行を追加",
 })
 
--- Cmd + Enterで現在行の下に新しい行を追加
-map("i", "<F12>", "<C-o>o", {
-  desc = "下に行を追加",
-})
-
 map("i", "<S-Tab>", "<C-d>", {
   desc = "インデントを1段戻す",
 })
 
--- コピー内容を文字単位でカーソルの直後に貼り付け
+-- クリップボードの内容を文字単位で貼り付け
+local function paste_clipboard(after)
+  local text = vim.fn.getreg("+", 1, true)
+  vim.api.nvim_put(text, "c", after, true)
+end
+
+-- ノーマルモード：カーソルの直後
 map("n", "<leader>p", function()
-  local text = vim.fn.getreg('"', 1, true)
-  vim.api.nvim_put(text, "c", true, true)
+  paste_clipboard(true)
 end, {
-  desc = "改行なしでカーソルの直後に貼り付け",
+  desc = "カーソル直後に貼り付け",
+})
+
+-- インサートモード：カーソル位置
+map("i", "<C-v>", function()
+  paste_clipboard(false)
+end, {
+  desc = "カーソル位置に貼り付け",
 })
 
 -- ========================================

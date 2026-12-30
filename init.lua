@@ -26,6 +26,8 @@ opt.list = true                   -- 不可視文字を表示
 opt.foldmethod = "indent"         -- インデントによる折りたたみ
 opt.foldenable = false            -- 折りたたみを無効化
 opt.termguicolors = true
+opt.splitright = true             -- 左右分割時に右側に開く
+opt.splitbelow = true             -- 上下分割時に下側に開く
 
 -- シンタックスハイライト
 vim.cmd("syntax on")

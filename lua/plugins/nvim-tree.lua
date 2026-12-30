@@ -23,7 +23,7 @@ return {
     },
     opts = {
       view = {
-        width = 35,
+        width = 28,
         side = "left",
       },
       renderer = {

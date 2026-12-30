@@ -42,7 +42,7 @@ map("i", "jj", "<Esc>", {
   silent = true,
   desc = "インサートモード解除",
 })
-map("n", "<leader>p", "i")
+-- map("n", "<leader>p", "i")
 -- 基本操作
 map("n", "<leader>w", "<cmd>write<CR>")
 map("n", "<leader>q", "<cmd>quit<CR>")
@@ -68,6 +68,23 @@ map("i", "<C-j>", "<C-o>o", {
 -- 現在行の上に改行して入力開始
 map("", "<C-k>", "<C-o>O", {
   desc = "上に行を追加",
+})
+
+-- Cmd + Enterで現在行の下に新しい行を追加
+map("i", "<F12>", "<C-o>o", {
+  desc = "下に行を追加",
+})
+
+map("i", "<S-Tab>", "<C-d>", {
+  desc = "インデントを1段戻す",
+})
+
+-- コピー内容を文字単位でカーソルの直後に貼り付け
+map("n", "<leader>p", function()
+  local text = vim.fn.getreg('"', 1, true)
+  vim.api.nvim_put(text, "c", true, true)
+end, {
+  desc = "改行なしでカーソルの直後に貼り付け",
 })
 
 -- ========================================
@@ -153,8 +170,10 @@ if not vim.uv.fs_stat(lazypath) then
   })
 end
 
-vim.opt.rtp:prepend(lazypath)
+if not vim.g.lazy_did_setup then
+  vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup({
-  { import = "plugins" },
-})
+  require("lazy").setup({
+    { import = "plugins" },
+  })
+end

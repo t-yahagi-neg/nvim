@@ -1,0 +1,11 @@
+name: dokushu
+root: ~/
+
+windows:
+  - main:
+      layout: '{"V":2,"L":{"t":"v","w":238,"h":52,"x":0,"y":0,"c":[{"t":"h","w":238,"h":36,"x":0,"y":0,"c":[{"t":"p","w":119,"h":36,"x":0,"y":0,"l":1,"i":1,"I":"%1"},{"t":"p","w":118,"h":36,"x":120,"y":0,"l":0,"i":2,"I":"%2"}]},{"t":"h","w":238,"h":15,"x":0,"y":37,"c":[{"t":"p","w":119,"h":15,"x":0,"y":37,"l":2,"i":3,"I":"%3"},{"t":"p","w":118,"h":15,"x":120,"y":37,"a":true,"i":4,"I":"%4"}]}]}}'
+      panes:
+        - cd ~/git/python/dokushu-python/__/ && nvim test.py -c 'NvimTreeOpen' -c 'wincmd p'
+        - cd ~/git/python/dokushu-python/__/ && nvim memo.py
+        - cd ~/git/python/dokushu-python/__/ && print -z 'python3 test.py'
+        - cd ~/git/python/dokushu-python/__/ && print -z './cpold.sh 4x'

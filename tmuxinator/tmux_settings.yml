@@ -1,0 +1,11 @@
+name: tmux_settings
+root: ~/
+
+windows:
+  - main:
+      layout: '{"V":2,"L":{"t":"h","w":238,"h":52,"x":0,"y":0,"c":[{"t":"v","w":120,"h":52,"x":0,"y":0,"c":[{"t":"p","w":120,"h":31,"x":0,"y":0,"l":1,"i":1,"I":"%5"},{"t":"p","w":120,"h":20,"x":0,"y":32,"l":0,"i":2,"I":"%8"}]},{"t":"v","w":117,"h":52,"x":121,"y":0,"c":[{"t":"p","w":117,"h":31,"x":121,"y":0,"l":2,"i":3,"I":"%6"},{"t":"p","w":117,"h":20,"x":121,"y":32,"a":true,"i":4,"I":"%7"}]}]}}'
+      panes:
+        - cd ~/opt/dotfiles && nvim test.py -c 'NvimTreeOpen' -c 'wincmd p'
+        - cd ~/.config/nvim/lua/plugins && ls -la
+        - cd ~/opt/dotfiles/nvim/tmuxinator && ls -la
+        - cd ~/.config/tmuxinator && ls -la

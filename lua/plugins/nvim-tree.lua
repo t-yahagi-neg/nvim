@@ -23,8 +23,10 @@ return {
     },
     opts = {
       view = {
-        width = 28,
+        width = 23,
         side = "left",
+        number = true,
+        relativenumber = true,
       },
       renderer = {
         group_empty = true,

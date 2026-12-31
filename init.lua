@@ -53,6 +53,10 @@ map("n", "<leader>q", "<cmd>quit<CR>")
 map("n", "<leader>sv", "<cmd>vsplit<CR>")
 map("n", "<leader>sh", "<cmd>split<CR>")
 
+-- 複数行のインデント
+map("x", "<Tab>", ">gv")
+map("x", "<S-Tab>", "<gv")
+
 -- nvim-treeの幅変更
 map("n", "<leader>>", "<cmd>NvimTreeResize +1<CR>", {
   desc = "ファイルツリーを広げる",
@@ -94,6 +98,16 @@ map("i", "<C-v>", function()
   paste_clipboard(false)
 end, {
   desc = "カーソル位置に貼り付け",
+})
+
+-- 下に空行を追加（ノーマルモードを維持）
+map("n", "<leader>o", "o<Esc>", {
+  desc = "下に空行を追加",
+})
+
+-- 上に空行を追加（ノーマルモードを維持）
+map("n", "<leader>O", "O<Esc>", {
+  desc = "上に空行を追加",
 })
 
 -- ========================================
@@ -147,6 +161,14 @@ vim.cmd("abbr _sh #!/bin/zsh")
 -- ========================================
 vim.api.nvim_create_user_command("SS", "source $MYVIMRC", {
   desc = "設定ファイルの再読み込み",
+})
+
+-- 改行時にコメント記号を自動付与しない
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "*",
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+  end,
 })
 
 -- ========================================

@@ -13,7 +13,16 @@ return {
     lazy = false,
     opts = {
       enabled = function()
-        return vim.bo.filetype == "python" and vim.bo.buftype == ""
+        local filetypes = {
+          python = true,
+          typescript = true,
+          typescriptreact = true,
+          javascript = true,
+          javascriptreact = true,
+        }
+
+        return filetypes[vim.bo.filetype] == true
+          and vim.bo.buftype == ""
       end,
       cmdline = { enabled = false },
       fuzzy = { implementation = "lua" },
@@ -33,7 +42,7 @@ return {
         documentation = { auto_show = true, auto_show_delay_ms = 300 },
       },
       signature = { enabled = true },
-      sources = { default = { "lsp", "path", "buffer" } },
+      sources = { default = { "lsp", "path", "snippets", "buffer" } },
     },
   },
   {
@@ -43,18 +52,22 @@ return {
     dependencies = { "mason-org/mason.nvim", "saghen/blink.cmp" },
     config = function()
       vim.lsp.config("pyright", {
-        capabilities = require("blink.cmp").get_lsp_capabilities(),
         settings = {
           python = {
             analysis = {
-              autoSearchPaths = true,
-              useLibraryCodeForTypes = true,
-              diagnosticMode = "openFilesOnly",
               typeCheckingMode = "basic",
             },
           },
         },
       })
+
+      vim.lsp.config("ruff", {
+        on_attach = function(client)
+          client.server_capabilities.hoverProvider = false
+        end,
+      })
+
+      vim.lsp.enable({ "pyright", "ruff" })
       if vim.fn.executable("pyright-langserver") == 1 then
         vim.lsp.enable("pyright")
       else

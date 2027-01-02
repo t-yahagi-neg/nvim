@@ -1,0 +1,43 @@
+{
+  "Console Log": {
+    "prefix": ["cons", "clg"],
+    "body": [
+      "console.log(${1});$0"
+    ],
+    "description": "console.logを挿入"
+  },
+    "Readline Input": {
+    "prefix": ["readline", "rli"],
+    "body": [
+      "import { createInterface } from 'readline';",
+      "",
+      "const rl = createInterface({",
+      "  input: process.stdin,",
+      "  output: process.stdout",
+      "});",
+      "",
+      "rl.question('${1}を入力してください : ', (${2}) => {",
+      "  ${3}",
+      "  rl.close();",
+      "});",
+      "",
+      "$0"
+    ],
+    "description": "標準入力を受け取るreadlineのテンプレート"
+  },
+    "repeat function": {
+      "prefix": ["repeat"],
+      "body": [
+        "const repeat = function<T>(element: T, length: number): T[] {",
+          "  const result: T[] = [];",
+          "  for (let i = 0; i < length; i++) {",
+            "    resultpush(element);",
+            "  }",
+            "  return result;",
+            "};",
+            "",
+            "$0"
+      ],
+      "description": "引数1を引数2の分だけ繰り返した配列を戻す関数"
+    }
+}

@@ -12,6 +12,7 @@ mkdir -p ~/opt/dotfiles ~/.config/nvim/lua
 git clone https://github.com/t-yahagi-neg/nvim.git ~/opt/dotfiles/nvim
 ln -s ~/opt/dotfiles/nvim/init.lua ~/.config/nvim/init.lua
 ln -s ~/opt/dotfiles/nvim/lua/plugins ~/.config/nvim/lua/plugins
+ln -s ~/opt/dotfiles/nvim/snippets ~/.config/nvim/snippets
 ln -s ~/opt/dotfiles/nvim/tmuxinator ~/.config/tmuxinator
 ln -s ~/opt/dotfiles/nvim/tmux/.tmux.conf ~/.tmux.conf
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
